@@ -1,4 +1,4 @@
-const CACHE = 'syg-m-epf-5f0e96f5c0', SHELL = ["/epf/assets/site.css?v=bdcd893b36", "/epf/assets/site.js?v=be6129bb4a", "/epf/icons/logo-light.webp", "/epf/icons/logo-dark.webp"];
+const CACHE = 'syg-m-epf-5010c6a73a', SHELL = ["/epf/assets/site.css?v=403176beac", "/epf/assets/site.js?v=38b96724e9", "/epf/icons/logo-light.webp", "/epf/icons/logo-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('syg-m-epf-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
