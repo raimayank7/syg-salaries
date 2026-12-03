@@ -1,4 +1,4 @@
-const CACHE = 'syg-m-upi-82edbd176f', SHELL = ["/upi/assets/site.css?v=36eb89c45d", "/upi/assets/site.js?v=9977d20129", "/upi/icons/logo-light.webp", "/upi/icons/logo-dark.webp"];
+const CACHE = 'syg-m-upi-23cd7003ad', SHELL = ["/upi/assets/site.css?v=a92f723151", "/upi/assets/site.js?v=9977d20129", "/upi/icons/logo-light.webp", "/upi/icons/logo-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('syg-m-upi-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

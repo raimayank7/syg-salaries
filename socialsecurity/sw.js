@@ -1,4 +1,4 @@
-const CACHE = 'syg-m-socialsecurity-82edbd176f', SHELL = ["/socialsecurity/assets/site.css?v=36eb89c45d", "/socialsecurity/assets/site.js?v=9977d20129", "/socialsecurity/icons/logo-light.webp", "/socialsecurity/icons/logo-dark.webp"];
+const CACHE = 'syg-m-socialsecurity-23cd7003ad', SHELL = ["/socialsecurity/assets/site.css?v=a92f723151", "/socialsecurity/assets/site.js?v=9977d20129", "/socialsecurity/icons/logo-light.webp", "/socialsecurity/icons/logo-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('syg-m-socialsecurity-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

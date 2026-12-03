@@ -10,7 +10,7 @@ var f=$('#eo-form');if(!f)return;
 var b=$('#eo-b'),y=$('#eo-y'),mo=$('#eo-m'),pt=$('#eo-p'),unp=$('#eo-u'),res=$('#eo-res');
 function calc(){var basic=parseFloat(b.value),yy=parseFloat(y.value)||0,mm=parseFloat(mo.value)||0,u=parseFloat(unp.value)||0,p=parseFloat(pt.value);if(!(p>0))p=100;res.hidden=true;
  if(!(basic>0))return;
- var yrs=yy+(mm-u/30)/12;if(yrs<0)yrs=0;
+ var yrs=yy+(mm-u/30)/12;if(yrs<0)yrs=0;if(yrs>60){res.hidden=false;res.className='result rise';res.innerHTML='<h2>Check the years</h2><p>Service of more than 60 years is not possible. Type the years and months of this job.</p>';return}
  if(yrs<1){res.hidden=false;res.className='result rise';res.innerHTML='<h2>Under one year</h2><p>A worker needs at least 1 year of continuous service to be entitled to gratuity. Service counted here: '+(Math.round(yrs*100)/100)+' years.</p>';return}
  var dd=days(yrs),raw=dd*basic/30,g=grat(basic,yrs,p),capped=raw>basic*24;
  var rows=[['Service counted',(Math.round(yrs*100)/100)+' years'],['Days of basic salary',(Math.round(dd*10)/10)+' days'],['Gratuity before the cap',aed(raw)]];

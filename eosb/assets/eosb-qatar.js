@@ -5,7 +5,7 @@ function qatar(b,y){return y<1?0:b*12/52*3*y}
 function alt(b,y){return y<1?0:b*21/30*y}
 window.QAT={qatar:qatar,alt:alt};
 var f=$('#qa-form');if(!f)return;var res=$('#qa-res');
-function ui(){var b=parseFloat($('#qa-b').value)||0,y=(parseFloat($('#qa-y').value)||0)+(parseFloat($('#qa-m').value)||0)/12;res.hidden=false;res.className='result rise';
+function ui(){var b=parseFloat($('#qa-b').value)||0,y=(parseFloat($('#qa-y').value)||0)+(parseFloat($('#qa-m').value)||0)/12;if(y>60||y<0){res.hidden=false;res.className='result rise';res.innerHTML='<h2>Check the years</h2><p>Service of more than 60 years is not possible. Type the years and months of this job.</p>';return}res.hidden=false;res.className='result rise';
  if(!(b>0)){res.hidden=true;return}
  if(y<1){res.innerHTML='<h2>Under one year</h2><p>Article 54 gives gratuity to a worker who has spent one full year or more in the work.</p>';return}
  var g=qatar(b,y),txt='Qatar Labour Law Article 54: minimum gratuity on a last basic wage of '+qar(b)+' after '+(Math.round(y*100)/100)+' years is about '+qar(g)+'.';

@@ -11,6 +11,7 @@ function calc(){var ctc=parseFloat(c.value);$('#ih-cw').textContent=ctc>=1e7?'= 
  if(!(ctc>0)){res.hidden=true;return}
  if(ctc>1e10){res.hidden=false;res.innerHTML='<h2>Check the CTC</h2><p>Type the yearly CTC in rupees, without commas.</p>';return}
  var bp=Math.min(Math.max(parseFloat(b.value)||40,10),100),cl=parseFloat(ce.value)||25000,p=Math.max(parseFloat(pt.value)||0,0),r=struct(ctc,bp,on.value,cl,p);
+ if(r.ny<=0||r.oy<=0){res.hidden=false;res.innerHTML='<h2>Check the CTC</h2><p>This CTC is too small to pay PF, gratuity and professional tax and still leave pay in hand. Type the yearly CTC in rupees (for example 600000 for 6 lakh a year).</p>';return}
  var best=r.ny>=r.oy?'new':'old',diff=Math.abs(r.ny-r.oy);
  function col(k,y,t){return '<div class="tx-box'+(best===k?' low':'')+'"><h3>'+(k==='new'?'New regime':'Old regime')+'</h3><p class="big">'+inr(y/12)+'</p><small>a month in hand. '+inr(y)+' a year. Income tax '+inr(t)+'</small></div>'}
  function tab(rg,y,isOld){var rows=[['CTC (cost to company)',ctc],['Less: employer PF',-r.er],['Less: gratuity provision',-r.grat],['Gross salary paid',r.gross],['Less: employee PF',-r.er],['Less: professional tax',-r.pt],['Less: income tax with cess',-rg.total]];

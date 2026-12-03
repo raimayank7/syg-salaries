@@ -1,4 +1,4 @@
-const CACHE = 'syg-m-govpay-82edbd176f', SHELL = ["/govpay/assets/site.css?v=36eb89c45d", "/govpay/assets/site.js?v=9977d20129", "/govpay/icons/logo-light.webp", "/govpay/icons/logo-dark.webp"];
+const CACHE = 'syg-m-govpay-23cd7003ad', SHELL = ["/govpay/assets/site.css?v=a92f723151", "/govpay/assets/site.js?v=9977d20129", "/govpay/icons/logo-light.webp", "/govpay/icons/logo-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('syg-m-govpay-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
